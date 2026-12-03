@@ -339,13 +339,12 @@ export const VitanixPreAuditMockup: React.FC = () => {
           {pipelineSteps.map((s) => (
             <div
               key={s.step}
-              className={`rounded-xl p-2 text-center border ${
-                s.status === 'done'
-                  ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800'
-                  : s.status === 'active'
+              className={`rounded-xl p-2 text-center border ${s.status === 'done'
+                ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800'
+                : s.status === 'active'
                   ? 'bg-blue-50 border-[#0866F5]/40 text-[#0866F5]'
                   : 'bg-[#F8FAFC] border-[#E5EAF2] text-[#64748B]'
-              }`}
+                }`}
             >
               <div className="text-[10px] font-mono font-bold">0{s.step}</div>
               <div className="text-[9px] font-semibold leading-tight mt-0.5">{s.label}</div>
