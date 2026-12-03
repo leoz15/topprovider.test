@@ -1,4 +1,5 @@
 import React from 'react';
+import { RevealText } from './RevealText';
 
 const LOGOS = [
   {
@@ -106,15 +107,19 @@ const STATS_DATA = [
 
 export const TrustIndicators: React.FC = () => {
   return (
-    <section className="py-10 sm:py-16 bg-[#F8FAFC] border-b border-slate-200/80 select-none">
-      <div className="w-[92%] max-w-[1240px] mx-auto px-2 sm:px-4">
+    <section className="relative overflow-hidden py-10 sm:py-16 bg-[#F8FAFC] border-b border-slate-200/80 select-none">
+      <div className="relative z-10 w-[92%] max-w-[1240px] mx-auto px-2 sm:px-4">
         {/* Unified Card Container Matching Reference Image 1 */}
         <div className="bg-white rounded-[24px] sm:rounded-[32px] border border-slate-200/90 shadow-[0_4px_30px_rgba(0,0,0,0.03)] overflow-hidden">
           {/* Top Half: Trust Header + Logo Marquee */}
           <div className="pt-8 sm:pt-10 pb-8 sm:pb-10">
-            <p className="text-center text-xs sm:text-[13px] md:text-sm text-slate-500 font-normal tracking-wide px-4 mb-6 sm:mb-8">
-              Trusted by 500+ engineering organizations. Startups to Fortune 100
-            </p>
+            <RevealText
+              as="p"
+              text="Trusted by 500+ engineering organizations. Startups to Fortune 100"
+              finalColor="#64748B"
+              maxSweep={0.8}
+              className="text-center text-xs sm:text-[13px] md:text-sm text-slate-500 font-normal tracking-wide px-4 mb-6 sm:mb-8"
+            />
 
             {/* Marquee with Left & Right Gradient Fade Masks */}
             <div className="relative w-full overflow-hidden select-none">

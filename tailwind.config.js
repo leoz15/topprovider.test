@@ -30,10 +30,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Roboto', 'Prompt', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        sans: ['Inter', 'Sarabun', 'TH Sarabun New', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
         mono: ['ui-monospace', 'monospace'],
-        editorial: ['Roboto', 'Prompt', 'sans-serif'],
-        prompt: ['Prompt', 'sans-serif'],
+        editorial: ['Inter', 'Sarabun', 'TH Sarabun New', 'sans-serif'],
+        sarabun: ['Sarabun', 'TH Sarabun New', 'sans-serif'],
         roboto: ['Roboto', 'sans-serif'],
       },
       borderRadius: {

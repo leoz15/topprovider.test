@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, Maximize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { RevealText } from './RevealText';
 
 export interface VideoSolutionItem {
   id: string;
@@ -150,15 +151,15 @@ export const VideoSolutionsSection: React.FC = () => {
     e.stopPropagation();
     if (!containerRef.current) return;
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().catch(() => {});
+      containerRef.current.requestFullscreen().catch(() => { });
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
   };
 
   return (
-    <section id="services" className="py-10 sm:py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200/80 select-none">
-      <div className="w-[92%] max-w-[1360px] mx-auto px-2 sm:px-4 lg:px-6">
+    <section id="services" className="relative overflow-hidden py-10 sm:py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200/80 select-none">
+      <div className="relative z-10 w-[92%] max-w-[1360px] mx-auto px-2 sm:px-4 lg:px-6">
         {/* Dynamic Section Header - updates synchronously as slides change */}
         <div className="text-center mb-8 sm:mb-12">
           {/* Eyebrow Label */}
@@ -174,23 +175,31 @@ export const VideoSolutionsSection: React.FC = () => {
             </span>
           </motion.div>
 
-          {/* Dynamic Main Heading with Smooth AnimatePresence */}
+          {/* Dynamic Main Heading with Smooth Jack & Jill Colorful Text Reveal */}
           <div className="min-h-[70px] sm:min-h-[85px] flex flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
                 className="space-y-1.5"
               >
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-tight">
-                  {activeItem.title}
-                </h2>
-                <p className="text-xs sm:text-sm md:text-base font-medium text-slate-500">
-                  {activeItem.subTitle}
-                </p>
+                <RevealText
+                  as="h2"
+                  text={activeItem.title}
+                  finalColor="#0F172A"
+                  className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-[#0F172A] tracking-tight leading-tight"
+                />
+                <RevealText
+                  as="p"
+                  text={activeItem.subTitle}
+                  finalColor="#64748B"
+                  delay={0.25}
+                  maxSweep={0.75}
+                  className="text-xs sm:text-sm md:text-base font-medium text-slate-500"
+                />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -344,11 +353,10 @@ export const VideoSolutionsSection: React.FC = () => {
               key={item.id}
               onClick={() => handleSelectDot(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`transition-all duration-300 rounded-full cursor-pointer ${
-                idx === currentIndex
-                  ? 'w-7 sm:w-8 h-2 sm:h-2.5 bg-[#0066FF]'
-                  : 'w-2 sm:w-2.5 h-2 sm:h-2.5 bg-slate-300 hover:bg-slate-400'
-              }`}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${idx === currentIndex
+                ? 'w-7 sm:w-8 h-2 sm:h-2.5 bg-[#0066FF]'
+                : 'w-2 sm:w-2.5 h-2 sm:h-2.5 bg-slate-300 hover:bg-slate-400'
+                }`}
             />
           ))}
         </div>

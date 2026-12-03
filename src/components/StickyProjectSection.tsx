@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Play, Pause } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Project } from '../types';
+import { RevealText } from './RevealText';
 
 interface StickyProjectSectionProps {
   onSelectProject: (project: Project) => void;
@@ -584,9 +585,12 @@ export const StickyProjectSection: React.FC<StickyProjectSectionProps> = ({ onSe
       <div className="w-[92%] max-w-[1500px] mx-auto px-2 sm:px-4 lg:px-6">
         {/* Section Header */}
         <div className="mb-6 sm:mb-8">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0F172A] leading-[1.2]">
-            IT Solution & Product
-          </h2>
+          <RevealText
+            as="h2"
+            text="IT Solution & Product"
+            finalColor="#0F172A"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#0F172A] leading-[1.2]"
+          />
           <p className="text-xs sm:text-sm text-slate-500 mt-2 font-normal">
             เลือกดูโซลูชันและผลิตภัณฑ์ตามหมวดหมู่การใช้งานที่ครอบคลุมทุกระบบโรงพยาบาลและองค์กร
           </p>
@@ -601,11 +605,10 @@ export const StickyProjectSection: React.FC<StickyProjectSectionProps> = ({ onSe
                 <button
                   key={tab.id}
                   onClick={() => handleTabClick(tab.id)}
-                  className={`shrink-0 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#0066FF] text-white border border-[#0066FF] shadow-sm shadow-blue-500/25 scale-[1.02]'
-                      : 'bg-white text-slate-700 border border-slate-200/90 hover:border-blue-200 hover:text-[#0066FF] hover:bg-blue-50/40 shadow-2xs'
-                  }`}
+                  className={`shrink-0 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${isActive
+                    ? 'bg-[#0066FF] text-white border border-[#0066FF] shadow-sm shadow-blue-500/25 scale-[1.02]'
+                    : 'bg-white text-slate-700 border border-slate-200/90 hover:border-blue-200 hover:text-[#0066FF] hover:bg-blue-50/40 shadow-2xs'
+                    }`}
                 >
                   {tab.label}
                 </button>
@@ -632,188 +635,192 @@ export const StickyProjectSection: React.FC<StickyProjectSectionProps> = ({ onSe
                 style={{ top: `${topOffset}px` }}
                 className="sticky rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] bg-[#FFFFFF] border border-blue-100/90 shadow-[0_20px_50px_rgba(0,102,255,0.06)] overflow-hidden transition-all duration-300"
               >
-                    {/* 1. Top Browser Window Bar: Vertically Centered & Uniform Padding */}
-                    <div className="px-6 sm:px-8 py-3.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-4">
-                      {/* Left: Window Controls & URL Path */}
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] inline-block" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] inline-block" />
-                        </div>
-                        <span className="text-xs font-medium text-slate-500 ml-2 truncate">
-                          {cardItem.urlPath}
+                {/* 1. Top Browser Window Bar: Vertically Centered & Uniform Padding */}
+                <div className="px-6 sm:px-8 py-3.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between gap-4">
+                  {/* Left: Window Controls & URL Path */}
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F] inline-block" />
+                    </div>
+                    <span className="text-xs font-medium text-slate-500 ml-2 truncate">
+                      {cardItem.urlPath}
+                    </span>
+                  </div>
+
+                  {/* Right: Category Badges */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-xs font-medium text-[#0066FF] bg-white px-3.5 py-1 rounded-full border border-blue-200/90 shadow-2xs">
+                      {project.category}
+                    </span>
+                    {project.subCategory ? (
+                      <span className="text-xs font-medium text-[#0066FF] bg-white px-3.5 py-1 rounded-full border border-blue-200/90 shadow-2xs">
+                        {project.subCategory}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+
+                {/* 2. Card Body: 38% Information : 62% Laptop Mockup */}
+                <div className="flex flex-col lg:flex-row min-h-[480px] lg:min-h-[520px]">
+                  {/* Left Column (38%): Product Information */}
+                  <div className="w-full lg:w-[38%] p-6 sm:p-8 lg:p-8 xl:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100 bg-[#FFFFFF] shrink-0">
+                    {/* Top Group: Counter, Title, Description & Features */}
+                    <div className="space-y-4">
+                      {/* Counter & Subtitle */}
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="inline-flex items-center justify-center text-xs font-mono font-semibold text-[#0066FF] bg-blue-50/90 px-3 py-1 rounded-full border border-blue-100 leading-none">
+                          {cardItem.counterText}
+                        </span>
+                        <span className="text-xs text-slate-400 font-medium">
+                          {cardItem.clientSubtitle}
                         </span>
                       </div>
 
-                      {/* Right: Category Badges */}
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs font-medium text-[#0066FF] bg-white px-3.5 py-1 rounded-full border border-blue-200/90 shadow-2xs">
-                          {project.category}
-                        </span>
-                        {project.subCategory ? (
-                          <span className="text-xs font-medium text-[#0066FF] bg-white px-3.5 py-1 rounded-full border border-blue-200/90 shadow-2xs">
-                            {project.subCategory}
-                          </span>
-                        ) : null}
+                      {/* Product Title */}
+                      <RevealText
+                        key={`${activeTab}-${project.id}`}
+                        as="h3"
+                        text={project.name}
+                        finalColor="#0F172A"
+                        once={true}
+                        className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0F172A] leading-tight"
+                      />
+
+                      {/* Description */}
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                        {project.shortDescription}
+                      </p>
+
+                      {/* Key Features */}
+                      <div className="space-y-2 pt-1">
+                        <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">
+                          KEY FEATURES :
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.deliverables.slice(0, 3).map((item, i) => (
+                            <span
+                              key={i}
+                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50/80 text-xs text-slate-700 border border-slate-200/80 font-medium"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
+                              <span>{item}</span>
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
-                    {/* 2. Card Body: 38% Information : 62% Laptop Mockup */}
-                    <div className="flex flex-col lg:flex-row min-h-[480px] lg:min-h-[520px]">
-                      {/* Left Column (38%): Product Information */}
-                      <div className="w-full lg:w-[38%] p-6 sm:p-8 lg:p-8 xl:p-9 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100 bg-[#FFFFFF] shrink-0">
-                        {/* Top Group: Counter, Title, Description & Features */}
-                        <div className="space-y-4">
-                          {/* Counter & Subtitle */}
-                          <div className="flex items-center justify-between gap-4">
-                            <span className="inline-flex items-center justify-center text-xs font-mono font-semibold text-[#0066FF] bg-blue-50/90 px-3 py-1 rounded-full border border-blue-100 leading-none">
-                              {cardItem.counterText}
-                            </span>
-                            <span className="text-xs text-slate-400 font-medium">
-                              {cardItem.clientSubtitle}
-                            </span>
-                          </div>
-
-                          {/* Product Title */}
-                          <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#0F172A] leading-tight">
-                            {project.name}
-                          </h3>
-
-                          {/* Description */}
-                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                            {project.shortDescription}
-                          </p>
-
-                          {/* Key Features */}
-                          <div className="space-y-2 pt-1">
-                            <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                              KEY FEATURES :
+                    {/* Bottom Group: Metrics & Action Button */}
+                    <div className="pt-6 sm:pt-8 mt-4 sm:mt-6 border-t border-slate-100/90">
+                      {project.metrics && project.metrics.length > 0 && (
+                        <div className="grid grid-cols-2 gap-4 mb-5 sm:mb-6">
+                          <div>
+                            <p className="text-2xl sm:text-3xl font-bold text-[#0066FF] tracking-tight">
+                              {project.metrics[0].value}
                             </p>
-                            <div className="flex flex-wrap gap-2">
-                              {project.deliverables.slice(0, 3).map((item, i) => (
-                                <span
-                                  key={i}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50/80 text-xs text-slate-700 border border-slate-200/80 font-medium"
-                                >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0066FF] shrink-0" />
-                                  <span>{item}</span>
-                                </span>
-                              ))}
-                            </div>
+                            <p className="text-xs text-slate-500 mt-1 font-normal leading-snug">
+                              {project.metrics[0].label}
+                            </p>
                           </div>
-                        </div>
-
-                        {/* Bottom Group: Metrics & Action Button */}
-                        <div className="pt-6 sm:pt-8 mt-4 sm:mt-6 border-t border-slate-100/90">
-                          {project.metrics && project.metrics.length > 0 && (
-                            <div className="grid grid-cols-2 gap-4 mb-5 sm:mb-6">
-                              <div>
-                                <p className="text-2xl sm:text-3xl font-bold text-[#0066FF] tracking-tight">
-                                  {project.metrics[0].value}
-                                </p>
-                                <p className="text-xs text-slate-500 mt-1 font-normal leading-snug">
-                                  {project.metrics[0].label}
-                                </p>
-                              </div>
-                              {project.metrics[1] && (
-                                <div>
-                                  <p className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
-                                    {project.metrics[1].value}
-                                  </p>
-                                  <p className="text-xs text-slate-500 mt-1 font-normal leading-snug">
-                                    {project.metrics[1].label}
-                                  </p>
-                                </div>
-                              )}
+                          {project.metrics[1] && (
+                            <div>
+                              <p className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+                                {project.metrics[1].value}
+                              </p>
+                              <p className="text-xs text-slate-500 mt-1 font-normal leading-snug">
+                                {project.metrics[1].label}
+                              </p>
                             </div>
                           )}
-
-                          {/* Primary CTA in Electric Blue */}
-                          <button
-                            onClick={() => onSelectProject(project)}
-                            className="w-full py-3.5 px-6 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(0,102,255,0.3)] hover:shadow-[0_12px_28px_rgba(0,102,255,0.45)] transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer group"
-                          >
-                            <span>{cardItem.ctaText || 'ดูรายละเอียด'}</span>
-                            <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </button>
                         </div>
-                      </div>
+                      )}
 
-                      {/* Right Column (62%): Centered Product Preview */}
-                      <div
+                      {/* Primary CTA in Electric Blue */}
+                      <button
                         onClick={() => onSelectProject(project)}
-                        className={`w-full lg:w-[62%] relative overflow-hidden group cursor-pointer flex items-center justify-center p-6 sm:p-8 lg:p-10 min-h-[360px] sm:min-h-[420px] lg:min-h-full ${
-                          cardItem.isProductPhoto
-                            ? 'bg-white'
-                            : 'bg-gradient-to-br from-slate-50/80 to-blue-50/20'
-                        }`}
+                        className="w-full py-3.5 px-6 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-medium text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_8px_20px_rgba(0,102,255,0.3)] hover:shadow-[0_12px_28px_rgba(0,102,255,0.45)] transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer group"
                       >
-                        {cardItem.isProductPhoto ? (
-                          <div className="relative w-full max-w-[740px] xl:max-w-[780px] my-auto flex items-center justify-center p-2 sm:p-4 lg:p-6">
+                        <span>{cardItem.ctaText || 'ดูรายละเอียด'}</span>
+                        <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Right Column (62%): Centered Product Preview */}
+                  <div
+                    onClick={() => onSelectProject(project)}
+                    className={`w-full lg:w-[62%] relative overflow-hidden group cursor-pointer flex items-center justify-center p-6 sm:p-8 lg:p-10 min-h-[360px] sm:min-h-[420px] lg:min-h-full ${cardItem.isProductPhoto
+                      ? 'bg-white'
+                      : 'bg-gradient-to-br from-slate-50/80 to-blue-50/20'
+                      }`}
+                  >
+                    {cardItem.isProductPhoto ? (
+                      <div className="relative w-full max-w-[740px] xl:max-w-[780px] my-auto flex items-center justify-center p-2 sm:p-4 lg:p-6">
+                        <img
+                          src={project.coverImage}
+                          alt={project.name}
+                          className="w-full max-w-[440px] sm:max-w-[560px] md:max-w-[640px] lg:max-w-[720px] max-h-[440px] sm:max-h-[480px] lg:max-h-[520px] h-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] drop-shadow-[0_18px_35px_rgba(0,0,0,0.12)]"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      /* Centered Laptop Mockup matching Reference Image 2 */
+                      <div className="relative w-full max-w-[760px] my-auto transition-transform duration-500 ease-out group-hover:scale-[1.015] flex flex-col items-center justify-center">
+                        {/* Laptop Screen Bezel */}
+                        <div className="relative w-full rounded-t-xl bg-[#0F172A] border-[6px] sm:border-[8px] border-slate-900 shadow-[0_20px_50px_rgba(0,102,255,0.12)] overflow-hidden aspect-[16/10] flex items-center justify-center">
+                          {isPlaying && project.videoUrl ? (
+                            <video
+                              src={project.videoUrl}
+                              poster={project.coverImage}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
                             <img
                               src={project.coverImage}
                               alt={project.name}
-                              className="w-full max-w-[440px] sm:max-w-[560px] md:max-w-[640px] lg:max-w-[720px] max-h-[440px] sm:max-h-[480px] lg:max-h-[520px] h-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] drop-shadow-[0_18px_35px_rgba(0,0,0,0.12)]"
+                              className="w-full h-full object-contain"
                               loading="lazy"
                             />
-                          </div>
-                        ) : (
-                          /* Centered Laptop Mockup matching Reference Image 2 */
-                          <div className="relative w-full max-w-[760px] my-auto transition-transform duration-500 ease-out group-hover:scale-[1.015] flex flex-col items-center justify-center">
-                            {/* Laptop Screen Bezel */}
-                            <div className="relative w-full rounded-t-xl bg-[#0F172A] border-[6px] sm:border-[8px] border-slate-900 shadow-[0_20px_50px_rgba(0,102,255,0.12)] overflow-hidden aspect-[16/10] flex items-center justify-center">
-                              {isPlaying && project.videoUrl ? (
-                                <video
-                                  src={project.videoUrl}
-                                  poster={project.coverImage}
-                                  autoPlay
-                                  loop
-                                  muted
-                                  playsInline
-                                  className="w-full h-full object-contain"
-                                />
+                          )}
+
+                          {/* Video Play / Pause Toggle Button if video is available */}
+                          {project.videoUrl && (
+                            <button
+                              onClick={(e) => toggleVideoPlayback(e, cardItem.id)}
+                              className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 shadow-lg border border-white/20"
+                            >
+                              {isPlaying ? (
+                                <>
+                                  <Pause className="w-3.5 h-3.5 fill-white" />
+                                  <span>ดูรูปหน้าจอ</span>
+                                </>
                               ) : (
-                                <img
-                                  src={project.coverImage}
-                                  alt={project.name}
-                                  className="w-full h-full object-contain"
-                                  loading="lazy"
-                                />
+                                <>
+                                  <Play className="w-3.5 h-3.5 fill-white" />
+                                  <span>ดูคลิปสาธิต</span>
+                                </>
                               )}
+                            </button>
+                          )}
+                        </div>
 
-                              {/* Video Play / Pause Toggle Button if video is available */}
-                              {project.videoUrl && (
-                                <button
-                                  onClick={(e) => toggleVideoPlayback(e, cardItem.id)}
-                                  className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1.5 transition-transform hover:scale-105 active:scale-95 shadow-lg border border-white/20"
-                                >
-                                  {isPlaying ? (
-                                    <>
-                                      <Pause className="w-3.5 h-3.5 fill-white" />
-                                      <span>ดูรูปหน้าจอ</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Play className="w-3.5 h-3.5 fill-white" />
-                                      <span>ดูคลิปสาธิต</span>
-                                    </>
-                                  )}
-                                </button>
-                              )}
-                            </div>
-
-                            {/* Laptop Bottom Base */}
-                            <div className="relative w-full h-3 sm:h-3.5 bg-gradient-to-b from-slate-200 to-slate-300 rounded-b-xl border-t border-slate-400/80 shadow-md flex justify-center items-start">
-                              <div className="w-20 h-1.5 rounded-b-sm bg-slate-400" />
-                            </div>
-                          </div>
-                        )}
+                        {/* Laptop Bottom Base */}
+                        <div className="relative w-full h-3 sm:h-3.5 bg-gradient-to-b from-slate-200 to-slate-300 rounded-b-xl border-t border-slate-400/80 shadow-md flex justify-center items-start">
+                          <div className="w-20 h-1.5 rounded-b-sm bg-slate-400" />
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

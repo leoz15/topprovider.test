@@ -1,12 +1,13 @@
 import React from 'react';
 import { Users, Sparkles, Building2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { RevealText } from './RevealText';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-16 sm:py-20 lg:py-28 bg-[#FFFFFF] border-b border-slate-200/80">
+    <section id="about" className="relative overflow-hidden py-16 sm:py-20 lg:py-28 bg-[#FFFFFF] border-b border-slate-200/80">
       {/* 90-92% Viewport Width Container with Max 1500px */}
-      <div className="w-[92%] max-w-[1500px] mx-auto px-2 sm:px-4 lg:px-6">
+      <div className="relative z-10 w-[92%] max-w-[1500px] mx-auto px-2 sm:px-4 lg:px-6">
         {/* Top 2 Columns: Large Brand Heading (Left) & Description (Right) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10 mb-10 sm:mb-14">
           {/* Left Column: Big Brand Typography */}
@@ -27,16 +28,11 @@ export const AboutSection: React.FC = () => {
               </span>
             </motion.div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#0F172A]"
-            >
-              <span className="text-[#0066FF]">TOP PROVIDER</span> <br />
-              <span className="text-[#F5A623]">SYSTEM GROUP .</span>
-            </motion.h2>
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#0F172A]">
+              <RevealText as="span" text="TOP PROVIDER" finalColor="#0066FF" className="text-[#0066FF]" />
+              <br />
+              <RevealText as="span" text="SYSTEM GROUP ." delay={0.3} finalColor="#F5A623" className="text-[#F5A623]" />
+            </h2>
           </div>
 
           {/* Right Column: Detailed Corporate Description */}
@@ -107,9 +103,12 @@ export const AboutSection: React.FC = () => {
               <div className="w-10 h-10 rounded-2xl bg-white border border-blue-200 flex items-center justify-center text-[#0066FF] mb-4 shadow-2xs">
                 <Users className="w-4 h-4 stroke-[2.2]" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[#0F172A] mb-2 leading-snug">
-                High-Trust Collaboration
-              </h3>
+              <RevealText
+                as="h3"
+                text="High-Trust Collaboration"
+                finalColor="#0F172A"
+                className="text-lg sm:text-xl font-bold text-[#0F172A] mb-2 leading-snug"
+              />
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                 ทำงานร่วมกันอย่างใกล้ชิดระหว่างทีมผู้เชี่ยวชาญด้านสถาปัตยกรรมระบบและลูกค้า มีการติดตามผลอย่างต่อเนื่อง แม่นยำ และโปร่งใสในทุกขั้นตอน
               </p>
@@ -126,9 +125,14 @@ export const AboutSection: React.FC = () => {
               <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-white mb-4 backdrop-blur-xs">
                 <Sparkles className="w-4 h-4 stroke-[2.2]" />
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-white mb-2 leading-snug">
-                Mission-Critical Reliability
-              </h3>
+              <RevealText
+                as="h3"
+                text="Mission-Critical Reliability"
+                tone="light"
+                finalColor="#FFFFFF"
+                delay={0.12}
+                className="text-lg sm:text-xl font-bold text-white mb-2 leading-snug"
+              />
               <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-normal">
                 โครงสร้างพื้นฐานระดับเอ็นเตอร์ไพรส์ที่ออกแบบมาเพื่อรองรับงานภารกิจสำคัญ (Mission-Critical) มั่นใจได้ด้วยระบบความปลอดภัยและเสถียรภาพสูงสุด 99.9%
               </p>
